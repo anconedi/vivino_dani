@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaderno de Cata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#160a0d;--bg2:#1f0e13;--card:#271219;--line:rgba(201,164,92,.18);--wine:#8c2338;--wine2:#5a1424;--gold:#c9a45c;--cream:#f2e8da;--muted:#b3a191;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+a{color:var(--gold)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(22,10,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream);text-decoration:none}
+nav ul{display:flex;gap:24px;list-style:none}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.04em}
+nav ul a:hover{color:var(--gold)}
+.hero{padding:110px 0 80px;background:radial-gradient(ellipse at 70% 0%,rgba(140,35,56,.45),transparent 60%),radial-gradient(ellipse at 0% 100%,rgba(201,164,92,.10),transparent 50%);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.25em;font-size:.75rem;font-weight:600}
+.hero h1{font-size:clamp(3rem,8vw,6rem);line-height:1;margin:18px 0}
+.hero .lead{color:var(--muted);font-size:1.15rem;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:56px}
+.stat{background:var(--bg2);padding:22px}
+.stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.6rem;line-height:1;color:var(--gold)}
+.stat span{color:var(--muted);font-size:.85rem}
+section{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+.sec-head p{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.fact{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:var(--bg2)}
+.fact small{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.7rem}
+.fact div{font-family:'Cormorant Garamond',serif;font-size:1.5rem;line-height:1.2;margin-top:6px}
+.fact em{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:4px}
+.carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,300px);gap:18px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory}
+.carousel .card{scroll-snap-align:start}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.panel h3{font-size:1.5rem;margin-bottom:16px}
+.hbar{display:grid;grid-template-columns:140px 1fr 40px;gap:10px;align-items:center;font-size:.85rem;padding:4px 0}
+.hbar[data-f]{cursor:pointer}.hbar[data-f]:hover .hbar-label{color:var(--gold)}
+.hbar-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar-track{height:8px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.hbar-fill{display:block;height:100%;background:linear-gradient(90deg,var(--wine),var(--gold));border-radius:4px}
+.hbar-val{text-align:right;color:var(--muted)}
+.vbars{display:flex;align-items:flex-end;gap:6px;height:200px}
+.vbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.7rem;color:var(--muted);min-width:0}
+.vbar i{display:block;width:100%;background:linear-gradient(0deg,var(--wine2),var(--wine));border-radius:4px 4px 0 0;min-height:2px}
+.vbar em{font-style:normal;margin-bottom:4px}
+.vbar span{margin-top:6px;white-space:nowrap}
+.filters{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:10px;margin-bottom:20px}
+.filters input,.filters select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--cream);padding:11px 12px;border-radius:10px;font:inherit;font-size:.9rem}
+.filters input:focus,.filters select:focus{outline:none;border-color:var(--gold)}
+.count{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s;display:flex;flex-direction:column}
+.card:hover,.card:focus{transform:translateY(-4px);border-color:rgba(201,164,92,.5);outline:none}
+.card-img{position:relative;height:200px;background:radial-gradient(circle at 50% 40%,#3a1a22,#1a0b0f);display:flex;align-items:center;justify-content:center}
+.card-img img{max-height:85%;max-width:80%;object-fit:contain;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.type{position:absolute;top:12px;left:12px;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.55);border:1px solid var(--line)}
+.type-tinto{color:#e88a9a}.type-blanco{color:#e9dc9a}.type-espumoso{color:#d8e6f0}.type-rosado{color:#f3a9b9}.type-dulce{color:#e9b86a}.type-generoso{color:#c98a4b}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.winery{color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em}
+.card h3{font-size:1.35rem;line-height:1.15}
+.vint{color:var(--muted);font-weight:400}
+.origin,.date{color:var(--muted);font-size:.82rem}
+.date{margin-top:auto;padding-top:8px}
+.card blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;color:#e6d8c6;border-left:2px solid var(--wine);padding-left:12px;margin:6px 0}
+.stars{position:relative;display:inline-block;letter-spacing:2px;font-size:1rem;line-height:1}
+.stars-bg{color:rgba(201,164,92,.22)}
+.stars-fg{position:absolute;top:0;left:0;bottom:0;overflow:hidden;white-space:nowrap;color:var(--gold)}
+.rate{display:flex;align-items:center;gap:8px}
+.btn{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:12px 26px;border-radius:30px;font:inherit;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{background:var(--gold);color:var(--bg)}
+.center{text-align:center;margin-top:32px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,3,5,.8);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden],.loader[hidden],[hidden]{display:none!important}
+.modal-box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:920px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:280px 1fr;position:relative}
+.modal-img{background:radial-gradient(circle at 50% 40%,#3a1a22,#130709);display:flex;align-items:center;justify-content:center;padding:30px}
+.modal-img img{max-width:100%;max-height:420px;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.modal-body{padding:34px}
+.modal-body h2{font-size:2.2rem;line-height:1.1;margin:6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font-size:.78rem;padding:4px 12px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.compare{display:flex;gap:32px;margin:16px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-items:end}
+.compare small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+.compare b{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold);margin-right:6px}
+.review p{margin-bottom:12px;color:#e9dfd2}
+.pairing{background:rgba(140,35,56,.18);border:1px solid rgba(140,35,56,.4);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.92rem}
+.close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--cream);font-size:2rem;cursor:pointer;line-height:1}
+.loader{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.drop{max-width:520px;text-align:center;border:2px dashed var(--line);border-radius:20px;padding:50px 30px}
+.drop.over{border-color:var(--gold);background:rgba(201,164,92,.05)}
+.drop h2{font-size:2.2rem;margin-bottom:10px}
+.drop p{color:var(--muted);margin-bottom:24px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.85rem;text-align:center}
+footer button{background:none;border:none;color:var(--gold);cursor:pointer;font:inherit;text-decoration:underline}
+@media(max-width:900px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}nav ul{display:none}}
+@media(max-width:760px){.modal-box{grid-template-columns:1fr}.modal-img img{max-height:240px}.hbar{grid-template-columns:100px 1fr 34px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#inicio" class="brand" id="brand">Cuaderno de Cata</a>
+  <ul><li><a href="#favoritos">Favoritos</a></li><li><a href="#cifras">En cifras</a></li><li><a href="#catas">Catas</a></li></ul>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="wrap">
+  <p class="eyebrow">Cuaderno de cata</p>
+  <h1 id="h-name">—</h1>
+  <p class="lead" id="h-lead"></p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section id="favoritos"><div class="wrap">
+  <div class="sec-head">
+    <div><p class="eyebrow">Lo mejor de la cava</p><h2>Cinco estrellas</h2></div>
+    <button class="btn" id="see-top">Ver todos los 5 ★</button>
+  </div>
+  <div class="carousel" id="top"></div>
+</div></section>
+
+<section id="cifras" style="background:linear-gradient(180deg,transparent,rgba(140,35,56,.06),transparent)"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Una vida en copas</p><h2>En cifras</h2></div><p>Pulsa una barra para filtrar las catas.</p></div>
+  <div class="facts" id="facts"></div>
+  <div class="charts" style="margin-top:20px">
+    <div class="panel"><h3>Catas por año</h3><div class="vbars" id="c-years"></div></div>
+    <div class="panel"><h3>Cómo puntúa</h3><div class="vbars" id="c-ratings"></div></div>
+    <div class="panel"><h3>Países</h3><div id="c-countries"></div></div>
+    <div class="panel"><h3>Tipos de vino</h3><div id="c-types"></div></div>
+    <div class="panel"><h3>Uvas más presentes</h3><div id="c-grapes"></div></div>
+    <div class="panel"><h3>Regiones favoritas</h3><div id="c-regions"></div></div>
+  </div>
+</div></section>
+
+<section id="catas"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">El archivo completo</p><h2>Todas las catas</h2></div></div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Buscar vino, bodega, región, nota de cata…">
+    <select id="f-type"><option value="">Todos los tipos</option></select>
+    <select id="f-country"><option value="">Todos los países</option></select>
+    <select id="f-rating"><option value="">Cualquier nota</option><option value="5">Solo 5 ★</option><option value="4.5">4,5 ★ o más</option><option value="4">4 ★ o más</option><option value="3.5">3,5 ★ o más</option></select>
+    <select id="f-year"><option value="">Todos los años</option></select>
+    <select id="f-sort"><option value="recent">Más recientes</option><option value="old">Más antiguas</option><option value="best">Mejor puntuadas</option><option value="worst">Peor puntuadas</option><option value="vintage">Añada más antigua</option></select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="center"><button class="btn" id="more">Ver más catas</button></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p id="f-text"></p>
+  <p style="margin-top:8px">Datos exportados de Vivino · <button id="reload">Cargar otro CSV</button></p>
+</div></footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box"><button class="close" id="m-close" aria-label="Cerrar">×</button>
+    <div class="modal-img" id="m-img"></div><div class="modal-body" id="m-body"></div></div>
+</div>
+
+<div class="loader" id="loader" hidden>
+  <div class="drop" id="drop">
+    <h2>Abre tu cuaderno</h2>
+    <p>Arrastra aquí el archivo <strong>full_wine_list.csv</strong> exportado de Vivino, o elígelo desde tu ordenador.</p>
+    <label class="btn">Elegir archivo<input type="file" id="file" accept=".csv,text/csv" hidden></label>
+  </div>
+</div>
+
+<!-- Opcional: pega aquí dentro el contenido completo del CSV para que la web funcione sin archivo aparte -->
+<script type="text/csv" id="csv-data"></script>
+
+<script>
+/* ========== CONFIGURACIÓN: edita esto ========== */
+const CONFIG = {
+  nombre: "Dionisianos",
+  lema: "Más de una década bebiendo, pensando y contando vinos. Cada copa, una reseña; cada reseña, un recuerdo.",
+  csv: "full_wine_list.csv",   // nombre del archivo si lo subes junto a la web
+  mostrarLugares: false        // true = muestra dónde se bebió cada vino (casas de amigos, restaurantes…)
+};
+/* =============================================== */
+
+const $ = s => document.querySelector(s);
+const PAGE = 24;
+let WINES = [], filtered = [], shown = 0;
+
+const TYPES = {"Red Wine":"Tinto","White Wine":"Blanco","Sparkling":"Espumoso","Rosé Wine":"Rosado","Dessert Wine":"Dulce","Fortified Wine":"Generoso"};
+const COUNTRY_LIST = [
+ ["España","ES","spain","es"],["Francia","FR","france","fr"],["Argentina","AR","argentina","ar"],["Italia","IT","italy","it"],
+ ["Portugal","PT","portugal","pt"],["Alemania","DE","germany","de"],["Austria","AT","austria","at"],["Australia","AU","australia","au"],
+ ["Nueva Zelanda","NZ","new zealand","nz"],["Estados Unidos","US","united states","us"],["Chile","CL","chile","cl"],["Uruguay","UY","uruguay","uy"],
+ ["Sudáfrica","ZA","south africa","za"],["Israel","IL","israel","il"],["Grecia","GR","greece","gr"],["Hungría","HU","hungary","hu"],
+ ["Croacia","HR","croatia","hr"],["Eslovenia","SI","slovenia","si"],["República Checa","CZ","czech republic","cz"],["Bulgaria","BG","bulgaria","bg"],
+ ["Rumanía","RO","romania","ro"],["Moldavia","MD","moldova","md"],["Georgia","GE","georgia","ge"],["Albania","AL","albania","al"],
+ ["Turquía","TR","turkey","tr"],["Líbano","LB","lebanon","lb"],["Marruecos","MA","morocco","ma"],["Egipto","EG","egypt","eg"],
+ ["China","CN","china","cn"],["México","MX","mexico","mx"],["Perú","PE","peru","pe"],["Bolivia","BO","bolivia","bo"],
+ ["Canadá","CA","canada","ca"],["Reino Unido","GB","united kingdom","gb"],["Suiza","CH","switzerland","ch"],["Andorra","AD","andorra","ad"]
+];
+const COUNTRIES = {}; COUNTRY_LIST.forEach(([n,iso,en,c]) => { COUNTRIES[en]=[n,iso]; COUNTRIES[c]=[n,iso]; });
+
+const GRAPES = [
+ ["Tempranillo",/tempranillo|tinto fino|tinta del pa[ií]s|tinta de toro|tinta roriz|aragonez/i],["Malbec",/malbec/i],
+ ["Cabernet Sauvignon",/cabernet sauvignon/i],["Cabernet Franc",/cabernet franc/i],["Merlot",/merlot/i],["Syrah",/syrah|shiraz/i],
+ ["Garnacha",/garnacha(?! blanca)|grenache(?! blanc)|garnatxa(?! blanca)/i],["Pinot Noir",/pinot noir|pinot nero|sp[äa]tburgunder/i],
+ ["Monastrell",/monastrell|mourv[eè]dre/i],["Cariñena",/cari[ñn]ena|carignan|carinyena|mazuelo|sams[oó]/i],["Mencía",/menc[ií]a/i],
+ ["Callet",/\bcallet/i],["Mantonegro",/manto ?negro/i],["Sangiovese",/sangiovese/i],["Nebbiolo",/nebbiolo/i],["Petit Verdot",/petit verdot/i],
+ ["Bonarda",/bonarda/i],["Tannat",/tannat/i],["Chardonnay",/chardonnay/i],["Sauvignon Blanc",/sauvignon blanc/i],["Riesling",/riesling/i],
+ ["Albariño",/albari[ñn]o|alvarinho/i],["Godello",/godello/i],["Verdejo",/verdejo/i],["Xarel·lo",/xarel/i],["Prensal",/prensal|premsal/i],
+ ["Malvasía",/malvas[ií]a/i],["Palomino",/palomino/i],["Pedro Ximénez",/pedro xim[eé]nez/i],["Viognier",/viogn?i?er/i],
+ ["Viura",/viura|macabe/i],["Treixadura",/treixadura/i],["Torrontés",/torront[eé]s/i],["Semillón",/s[eé]mill[oó]n/i],
+ ["Gewürztraminer",/gew[uü]rztraminer/i],["Chenin Blanc",/chenin/i],["Moscatel",/moscatel|muscat|moscato/i],["Glera",/glera/i]
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const flag = iso => iso ? String.fromCodePoint(...iso.split("").map(c => 127397 + c.charCodeAt(0))) : "";
+const mean = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : 0;
+const fmtNum = (n,d=1) => n.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtDate = d => d ? d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}) : "";
+const countBy = (arr, fn) => { const m = new Map(); arr.forEach(x => [].concat(fn(x)).forEach(k => { if (k) m.set(k,(m.get(k)||0)+1); })); return [...m.entries()].sort((a,b)=>b[1]-a[1]); };
+const stars = r => { const p = Math.max(0,Math.min(100,r/5*100)); return `<span class="stars" title="${fmtNum(r)}"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:${p}%">★★★★★</span></span>`; };
+
+function parseCSV(text){
+  const rows=[]; let row=[], f="", q=false;
+  for (let i=0;i<text.length;i++){
+    const c=text[i];
+    if (q){ if (c==='"'){ if (text[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if (c==='"') q=true;
+    else if (c===','){ row.push(f); f=""; }
+    else if (c==='\n'){ row.push(f); rows.push(row); row=[]; f=""; }
+    else if (c!=='\r') f+=c;
+  }
+  if (f || row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+
+function verdictOf(review){
+  const paras = review.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  if (!paras.length) return "";
+  const last = paras[paras.length-1];
+  if (last.length <= 160) return last;
+  const sents = last.split(/(?<=[.!?…])\s+/).filter(Boolean);
+  let v = sents.pop() || "";
+  if (v.length < 25 && sents.length) v = sents.pop() + " " + v;
+  return v.length > 200 ? v.slice(0,197)+"…" : v;
+}
+
+function toWine(o){
+  let review = (o["Your review"]||"").replace(/@\[\d+\|\d+\|([^\]]+)\]/g,"@$1").replace(/^#\s*/gm,"");
+  let pairing = "";
+  review = review.replace(/\n*[ \t]*Maridad[oa] con ([^\n]+)/i,(m,p)=>{ pairing = p.trim().replace(/\.$/,""); return ""; }).trim();
+  const raw = norm(o["Country"]).trim();
+  const [country, iso] = COUNTRIES[raw] || (raw ? [o["Country"], ""] : ["Sin datos", ""]);
+  const d = o["Scan date"] ? new Date(o["Scan date"].replace(" ","T")) : null;
+  const w = {
+    winery:o["Winery"]||"", name:o["Wine name"]||"", vintage:o["Vintage"]||"", region:o["Region"]||"",
+    country, iso, style:o["Regional wine style"]||"", avg:parseFloat(o["Average rating"])||null,
+    date:d && !isNaN(d) ? d : null, place:o["Scan/Review Location"]||"", rating:parseFloat(o["Your rating"])||0,
+    review, pairing, type:TYPES[o["Wine type"]]||"Otro", link:o["Link to wine"]||"", img:o["Label image"]||""
+  };
+  w.grapes = GRAPES.filter(([,re]) => re.test(review.slice(0,260))).map(([n])=>n);
+  w.verdict = verdictOf(review);
+  w.hay = norm([w.name,w.winery,w.region,w.country,w.style,w.review,w.pairing,w.grapes.join(" ")].join(" "));
+  return w;
+}
+
+function init(text){
+  const rows = parseCSV(text.replace(/^\uFEFF/,""));
+  const head = rows.shift().map(h=>h.trim());
+  WINES = rows.filter(r=>r.length>5).map(r=>{ const o={}; head.forEach((h,i)=>o[h]=(r[i]||"").trim()); return toWine(o); }).filter(w=>w.name||w.winery);
+  $("#loader").hidden = true;
+  renderAll();
+}
+
+function hbars(el, entries, key){
+  const max = Math.max(...entries.map(e=>e[1]), 1);
+  el.innerHTML = entries.map(([k,v,label]) => `<div class="hbar"${key?` data-f="${key}:${esc(k)}"`:""}><span class="hbar-label">${label||esc(k)}</span><span class="hbar-track"><span class="hbar-fill" style="width:${v/max*100}%"></span></span><span class="hbar-val">${v}</span></div>`).join("");
+}
+function vbars(el, entries){
+  const max = Math.max(...entries.map(e=>e[1]), 1);
+  el.innerHTML = entries.map(([k,v]) => `<div class="vbar"><em>${v||""}</em><i style="height:${v/max*82}%"></i><span>${k}</span></div>`).join("");
+}
+
+function card(w,i){
+  return `<article class="card" data-i="${i}" tabindex="0">
+    <div class="card-img">${w.img?`<img loading="lazy" src="${esc(w.img)}" alt="Etiqueta de ${esc(w.name)}" onerror="this.remove()">`:""}<span class="type type-${norm(w.type)}">${w.type}</span></div>
+    <div class="card-body">
+      <p class="winery">${esc(w.winery||"Bodega sin datos")}</p>
+      <h3>${esc(w.name)} ${w.vintage?`<span class="vint">${esc(w.vintage)}</span>`:""}</h3>
+      <p class="origin">${flag(w.iso)} ${esc([w.region, w.country!=="Sin datos"?w.country:""].filter(Boolean).join(", "))}</p>
+      <div class="rate">${stars(w.rating)} <b>${fmtNum(w.rating)}</b></div>
+      ${w.verdict?`<blockquote>${esc(w.verdict)}</blockquote>`:""}
+      <p class="date">${fmtDate(w.date)}</p>
+    </div></article>`;
+}
+
+function renderAll(){
+  document.title = `${CONFIG.nombre} · Cuaderno de Cata`;
+  $("#brand").textContent = CONFIG.nombre;
+  $("#h-name").textContent = CONFIG.nombre;
+  $("#h-lead").textContent = CONFIG.lema;
+
+  const rated = WINES.filter(w=>w.rating>0);
+  const avg = mean(rated.map(w=>w.rating));
+  const avgV = mean(rated.filter(w=>w.avg).map(w=>w.avg));
+  const years = WINES.filter(w=>w.date).map(w=>w.date.getFullYear());
+  const y0 = Math.min(...years), y1 = Math.max(...years);
+  const countries = countBy(WINES, w => w.country!=="Sin datos" ? w.country : null);
+  const wineries = countBy(WINES, w => w.winery);
+  const grapes = countBy(WINES, w => w.grapes);
+  const fives = rated.filter(w=>w.rating>=5);
+
+  $("#stats").innerHTML = [
+    [WINES.length.toLocaleString("es-ES"),"catas reseñadas"],[countries.length,"países"],
+    [wineries.length.toLocaleString("es-ES"),"bodegas"],[fmtNum(avg)+" ★","nota media"],[y0,"catando desde"]
+  ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+  const oldest = WINES.filter(w=>/^\d{4}$/.test(w.vintage)).sort((a,b)=>a.vintage-b.vintage)[0];
+  const cc = countries[0] || ["—",0], g = grapes[0] || ["—",0], wb = wineries[0] || ["—",0];
+  const ccIso = (COUNTRY_LIST.find(c=>c[0]===cc[0])||[])[1];
+  $("#facts").innerHTML = [
+    ["País más catado", `${flag(ccIso)} ${esc(cc[0])}`, `${cc[1]} vinos`],
+    ["Uva más presente", esc(g[0]), `en ${g[1]} reseñas`],
+    ["Su nota vs. Vivino", `${fmtNum(avg)} frente a ${fmtNum(avgV)}`, avg < avgV ? "Más exigente que la media" : "Más generoso que la media"],
+    ["La añada más antigua", oldest ? esc(oldest.vintage) : "—", oldest ? esc(`${oldest.name} · ${oldest.winery}`) : ""],
+    ["Bodega más repetida", esc(wb[0]), `${wb[1]} vinos catados`],
+    ["Vinos de 5 estrellas", fives.length, `un ${fmtNum(fives.length/WINES.length*100)} % del total`]
+  ].map(([s,d,e])=>`<div class="fact"><small>${s}</small><div>${d}<em>${e}</em></div></div>`).join("");
+
+  const top = WINES.map((w,i)=>[w,i]).filter(([w])=>w.rating>=5).sort((a,b)=>(b[0].avg||0)-(a[0].avg||0)).slice(0,14);
+  $("#top").innerHTML = top.map(([w,i])=>card(w,i)).join("") || `<p class="count">Aún no hay vinos de 5 estrellas.</p>`;
+
+  const yc = countBy(WINES, w=>w.date ? w.date.getFullYear() : null);
+  const yearEntries = []; for (let y=y0; y<=y1; y++) yearEntries.push([y, (yc.find(e=>e[0]===y)||[0,0])[1]]);
+  vbars($("#c-years"), yearEntries.map(([y,v])=>["’"+String(y).slice(2), v]));
+  const rc = countBy(rated, w=>w.rating);
+  const rEntries = []; for (let r=1; r<=5; r+=0.5) rEntries.push([fmtNum(r), (rc.find(e=>e[0]===r)||[0,0])[1]]);
+  vbars($("#c-ratings"), rEntries);
+  hbars($("#c-countries"), countries.slice(0,12).map(([k,v])=>{ const iso=(COUNTRY_LIST.find(c=>c[0]===k)||[])[1]; return [k,v,`${flag(iso)} ${esc(k)}`]; }), "country");
+  hbars($("#c-types"), countBy(WINES, w=>w.type), "type");
+  hbars($("#c-grapes"), grapes.slice(0,12), "q");
+  hbars($("#c-regions"), countBy(WINES, w=>w.region).slice(0,10), "q");
+
+  const fill = (sel, entries, label) => { $(sel).length = 1; entries.forEach(([k,v]) => $(sel).add(new Option(label?label(k,v):`${k} (${v})`, k))); };
+  fill("#f-type", countBy(WINES, w=>w.type));
+  fill("#f-country", countBy(WINES, w=>w.country));
+  fill("#f-year", countBy(WINES, w=>w.date?String(w.date.getFullYear()):null).sort((a,b)=>b[0]-a[0]));
+
+  $("#f-text").textContent = `${CONFIG.nombre} · ${WINES.length.toLocaleString("es-ES")} vinos catados entre ${y0} y ${y1}`;
+  applyFilters();
+}
+
+function applyFilters(){
+  const q = norm($("#q").value.trim()), t = $("#f-type").value, c = $("#f-country").value,
+        r = parseFloat($("#f-rating").value)||0, y = $("#f-year").value, s = $("#f-sort").value;
+  filtered = WINES.map((w,i)=>i).filter(i => { const w = WINES[i];
+    return (!q || w.hay.includes(q)) && (!t || w.type===t) && (!c || w.country===c) && w.rating>=r && (!y || (w.date && String(w.date.getFullYear())===y)); });
+  const cmp = {
+    recent:(a,b)=>(b.date||0)-(a.date||0), old:(a,b)=>(a.date||0)-(b.date||0),
+    best:(a,b)=>b.rating-a.rating||(b.date||0)-(a.date||0), worst:(a,b)=>a.rating-b.rating||(b.date||0)-(a.date||0),
+    vintage:(a,b)=>(parseInt(a.vintage)||9999)-(parseInt(b.vintage)||9999)
+  }[s];
+  filtered.sort((a,b)=>cmp(WINES[a],WINES[b]));
+  shown = 0; $("#grid").innerHTML = ""; more();
+  $("#count").textContent = filtered.length ? `${filtered.length.toLocaleString("es-ES")} ${filtered.length===1?"cata":"catas"}` : "Ninguna cata coincide con estos filtros.";
+}
+function more(){
+  const slice = filtered.slice(shown, shown+PAGE);
+  $("#grid").insertAdjacentHTML("beforeend", slice.map(i=>card(WINES[i],i)).join(""));
+  shown += slice.length; $("#more").hidden = shown >= filtered.length;
+}
+
+function openModal(i){
+  const w = WINES[i];
+  $("#m-img").innerHTML = w.img ? `<img src="${esc(w.img)}" alt="Etiqueta de ${esc(w.name)}">` : "";
+  const chips = [w.type, w.style, w.region, w.country!=="Sin datos" ? `${flag(w.iso)} ${w.country}` : "", ...w.grapes].filter(Boolean);
+  $("#m-body").innerHTML = `
+    <p class="winery">${esc(w.winery)}</p>
+    <h2>${esc(w.name)} ${w.vintage?`<span class="vint">${esc(w.vintage)}</span>`:""}</h2>
+    <div class="chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <div class="compare"><div><small>Su nota</small><b>${fmtNum(w.rating)}</b>${stars(w.rating)}</div>${w.avg?`<div><small>Media en Vivino</small><b>${fmtNum(w.avg)}</b></div>`:""}</div>
+    <div class="review">${w.review.split(/\n+/).filter(s=>s.trim()).map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    ${w.pairing?`<div class="pairing">🍽️ <strong>Maridaje:</strong> ${esc(w.pairing)}</div>`:""}
+    <p class="origin">${fmtDate(w.date)}${CONFIG.mostrarLugares && w.place ? " · "+esc(w.place) : ""}</p>
+    ${w.link?`<p style="margin-top:20px"><a class="btn" href="${esc(w.link)}" target="_blank" rel="noopener">Ver en Vivino</a></p>`:""}`;
+  $("#modal").hidden = false; document.body.style.overflow = "hidden";
+}
+function closeModal(){ $("#modal").hidden = true; document.body.style.overflow = ""; }
+
+function readFile(f){
+  const rd = new FileReader();
+  rd.onload = () => { try { localStorage.setItem("vivino_csv", rd.result); } catch(e){} init(rd.result); };
+  rd.readAsText(f, "utf-8");
+}
+
+document.addEventListener("click", e => {
+  const c = e.target.closest(".card"); if (c) return openModal(+c.dataset.i);
+  const b = e.target.closest(".hbar[data-f]");
+  if (b){
+    const [k, ...rest] = b.dataset.f.split(":"); const v = rest.join(":");
+    ["#q","#f-type","#f-country","#f-rating","#f-year"].forEach(s=>$(s).value="");
+    if (k==="country") $("#f-country").value = v; else if (k==="type") $("#f-type").value = v; else $("#q").value = v;
+    applyFilters(); $("#catas").scrollIntoView();
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key==="Escape") closeModal();
+  if (e.key==="Enter" && e.target.classList.contains("card")) openModal(+e.target.dataset.i);
+});
+$("#modal").addEventListener("click", e => { if (e.target.id==="modal") closeModal(); });
+$("#m-close").onclick = closeModal;
+$("#more").onclick = more;
+let t; $("#q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(applyFilters, 200); });
+["#f-type","#f-country","#f-rating","#f-year","#f-sort"].forEach(s => $(s).addEventListener("change", applyFilters));
+$("#see-top").onclick = () => { ["#q","#f-type","#f-country","#f-year"].forEach(s=>$(s).value=""); $("#f-rating").value="5"; $("#f-sort").value="best"; applyFilters(); $("#catas").scrollIntoView(); };
+$("#file").onchange = e => e.target.files[0] && readFile(e.target.files[0]);
+$("#reload").onclick = () => $("#file").click();
+const drop = $("#drop");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]));
+
+(async function boot(){
+  const emb = $("#csv-data").textContent.trim();
+  if (emb) return init(emb);
+  try { const r = await fetch(CONFIG.csv, {cache:"no-store"}); if (r.ok){ const txt = await r.text(); if (txt.includes("Wine name")) return init(txt); } } catch(e){}
+  try { const s = localStorage.getItem("vivino_csv"); if (s) return init(s); } catch(e){}
+  $("#loader").hidden = false;
+})();
+</script>
+</body>
+</html>
