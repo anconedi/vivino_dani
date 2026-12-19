@@ -127,7 +127,19 @@ section{padding:80px 0}
 footer{padding:40px 0 50px;color:var(--muted);font-size:.85rem;text-align:center}
 footer .brand-f{font-family:'Cinzel',serif;letter-spacing:.4em;color:var(--cream);margin:26px 0 8px}
 footer button{background:none;border:none;color:var(--gold);cursor:pointer;font:inherit;text-decoration:underline}
-@media(max-width:960px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}nav ul{display:none}}
+@media(max-width:960px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+.nav-toggle{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);border-radius:2px;transition:transform .25s,opacity .2s}
+nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .nav-toggle span:nth-child(2){opacity:0}
+nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:960px){
+.nav-toggle{display:flex}
+nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 24px 14px;background:rgba(8,20,27,.97);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+nav.open ul{opacity:1;visibility:visible;transform:none}
+nav ul li+li{border-top:1px solid var(--line)}
+nav ul a{display:block;padding:15px 0;font-size:.85rem}
+}
 @media(max-width:960px){.facts{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child:nth-child(odd){grid-column:1/-1}.modal-img.noimg::after{width:100px;height:112px}.modal-box{grid-template-columns:1fr}.modal-img img{max-height:240px}.hbar{grid-template-columns:100px 1fr 34px}.videos{grid-template-columns:1fr}}
 @media(max-width:520px){.facts{grid-template-columns:1fr}}
@@ -137,7 +149,8 @@ footer button{background:none;border:none;color:var(--gold);cursor:pointer;font:
 
 <nav><div class="wrap">
   <a href="#inicio" class="brand"><span class="mono" role="img" aria-label="Dionisianos"></span>DIONISIANOS</a>
-  <ul><li><a href="#favoritos">Favoritos</a></li><li><a href="#cifras">En cifras</a></li><li><a href="#catas">Catas</a></li><li><a href="#videos">Vídeos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+  <ul id="nav-menu"><li><a href="#favoritos">Favoritos</a></li><li><a href="#cifras">En cifras</a></li><li><a href="#catas">Catas</a></li><li><a href="#videos">Vídeos</a></li><li><a href="#contacto">Contacto</a></li></ul>
 </div></nav>
 
 <header class="hero" id="inicio"><div class="wrap">
@@ -251,7 +264,8 @@ const CONFIG = {
 /* =================================== */
 
 const $ = s => document.querySelector(s);
-const PAGE = 24;
+// Catas por tanda: menos en móvil, donde las tarjetas van en una sola columna
+const pageSize = () => window.innerWidth <= 600 ? 4 : 8;
 let WINES = [], filtered = [], shown = 0;
 
 const TYPES = {"Red Wine":"Tinto","White Wine":"Blanco","Sparkling":"Espumoso","Rosé Wine":"Rosado","Dessert Wine":"Dulce","Fortified Wine":"Generoso"};
@@ -443,9 +457,11 @@ function applyFilters(){
   $("#count").textContent = filtered.length ? `${filtered.length.toLocaleString("es-ES")} ${filtered.length===1?"cata":"catas"}` : "Ninguna cata coincide con estos filtros.";
 }
 function more(){
-  const slice = filtered.slice(shown, shown+PAGE);
+  const slice = filtered.slice(shown, shown+pageSize());
   $("#grid").insertAdjacentHTML("beforeend", slice.map(i=>card(WINES[i],i)).join(""));
   shown += slice.length; $("#more").hidden = shown >= filtered.length;
+  const left = filtered.length - shown;
+  $("#more").textContent = `Ver más catas · quedan ${left.toLocaleString("es-ES")}`;
 }
 
 function openModal(i){
@@ -506,6 +522,22 @@ renderStatic();
   try { const r = await fetch(CONFIG.csv, {cache:"no-store"}); if (r.ok){ const txt = await r.text(); if (txt.includes("Wine name")) return init(txt); } } catch(e){}
   try { const s = localStorage.getItem("vivino_csv"); if (s) return init(s); } catch(e){}
   $("#loader").hidden = false;
+})();
+
+// Menú móvil (hamburguesa)
+(() => {
+  const nav = document.querySelector("nav");
+  const btn = nav.querySelector(".nav-toggle");
+  const setOpen = open => {
+    nav.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+  btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  nav.querySelectorAll("#nav-menu a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("click", e => { if (!nav.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 960) setOpen(false); });
 })();
 </script>
 </body>
